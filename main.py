@@ -3,7 +3,7 @@ import random
 
 # ==== Settings ====
 WIDTH, HEIGHT = 320, 240          # ST7789 resolution
-TARGET_FPS = 60                   # You can change to 30, 45, etc.
+TARGET_FPS = 30                   # You can change to 30, 45, etc.
 LOGO_SIZE = 40                    # Square size of the moving object
 SPEED = 120                       # Pixels per second
 
@@ -14,18 +14,18 @@ def main():
 
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     clock = pygame.time.Clock()
-    
+
     # Initial random position (inside screen bounds)
     x = random.randint(0, WIDTH - LOGO_SIZE)
     y = random.randint(0, HEIGHT - LOGO_SIZE)
-    
+
     # Random direction
     vel_x = SPEED * (1 if random.random() < 0.5 else -1)
     vel_y = SPEED * (1 if random.random() < 0.5 else -1)
-    
+
     # Random initial color
     color = random_color()
-    
+
     running = True
     while running:
         dt = clock.tick(TARGET_FPS) / 1000.0      # Delta time in seconds
